@@ -299,7 +299,7 @@ if success
         nCols = jdat.sheets(wheresheet).properties.gridProperties.columnCount;
         sheetName = jdat.sheets(wheresheet).properties.title;
     else
-        disp('SheetID doesnt match sheets');
+        disp('SheetID does not match sheets');
     end
     
     con.disconnect();
@@ -1110,7 +1110,7 @@ function json=savejson(rootname,obj,varargin)
 %        opt.JSONP [''|string]: to generate a JSONP output (JSON with padding),
 %                         for example, if opt.JSONP='foo', the JSON data is
 %                         wrapped inside a function call as 'foo(...);'
-%        opt.UnpackHex [1|0]: conver the 0x[hex code] output by loadjson 
+%        opt.UnpackHex [1|0]: convert the 0x[hex code] output by loadjson 
 %                         back to the string form
 %        opt.SaveBinary [0|1]: 1 - save the JSON file in binary mode; 0 - text mode.
 %        opt.Compact [0|1]: 1- out compact JSON format (remove all newlines and tabs)
@@ -1482,7 +1482,7 @@ function txt=matlabobject2json(name,item,level,varargin)
 if numel(item) == 0 %empty object
     st = struct();
 else
-    % "st = struct(item);" would produce an inmutable warning, because it
+    % "st = struct(item);" would produce an immutable warning, because it
     % make the protected and private properties visible. Instead we get the
     % visible properties
     propertynames = properties(item);

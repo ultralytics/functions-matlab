@@ -1,18 +1,18 @@
 % Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
-function ndx = sub2indq(siz,varargin)
+function ndx = sub2indq(siz,varargin) % codespell:ignore siz
 %SUB2IND Linear index from multiple subscripts.
 %   DISABLED ERROR CHECKING FOR FASTER SPEED! JOCHER!!
 %   SUB2IND is used to determine the equivalent single index
 %   corresponding to a given set of subscript values.
 %
-%   IND = SUB2IND(SIZ,I,J) returns the linear index equivalent to the
+%   IND = SUB2IND(SIZ,I,J) returns the linear index equivalent to the % codespell:ignore siz
 %   row and column subscripts in the arrays I and J for a matrix of
-%   size SIZ. 
+%   size SIZ. % codespell:ignore siz
 %
-%   IND = SUB2IND(SIZ,I1,I2,...,IN) returns the linear index
+%   IND = SUB2IND(SIZ,I1,I2,...,IN) returns the linear index % codespell:ignore siz
 %   equivalent to the N subscripts in the arrays I1,I2,...,IN for an
-%   array of size SIZ.
+%   array of size SIZ. % codespell:ignore siz
 %
 %   I1,I2,...,IN must have the same size, and IND will have the same size
 %   as I1,I2,...,IN. For an array A, if IND = SUB2IND(SIZE(A),I1,...,IN)),
@@ -27,28 +27,28 @@ function ndx = sub2indq(siz,varargin)
 %   $Revision: 1.14.4.8 $  $Date: 2008/05/23 15:34:46 $
 %==============================================================================
 
-siz = double(siz);
-% if length(siz)<2
+siz = double(siz); % codespell:ignore siz
+% if length(siz)<2 % codespell:ignore siz
 %         error('MATLAB:sub2ind:InvalidSize',...
 %             'Size vector must have at least 2 elements.');
 % end
 
-if length(siz) ~= nargin-1
+if length(siz) ~= nargin-1 % codespell:ignore siz
     %Adjust input
-    if length(siz)<nargin-1
+    if length(siz)<nargin-1 % codespell:ignore siz
         %Adjust for trailing singleton dimensions
-        siz = [siz ones(1,nargin-length(siz)-1)];
+        siz = [siz ones(1,nargin-length(siz)-1)]; % codespell:ignore siz
     else
         %Adjust for linear indexing on last element
-        siz = [siz(1:nargin-2) prod(siz(nargin-1:end))];
+        siz = [siz(1:nargin-2) prod(siz(nargin-1:end))]; % codespell:ignore siz
     end
 end
 
 %Compute linear indices
-k = [1 cumprod(siz(1:end-1))];
+k = [1 cumprod(siz(1:end-1))]; % codespell:ignore siz
 ndx = 1;
 %s = size(varargin{1}); %For size comparison
-for i = 1:length(siz),
+for i = 1:length(siz), % codespell:ignore siz
     v = varargin{i};
     %%Input checking
 %     if ~isequal(s,size(v))
@@ -56,7 +56,7 @@ for i = 1:length(siz),
 %         error('MATLAB:sub2ind:SubscriptVectorSize',...
 %             'The subscripts vectors must all be of the same size.');
 %     end
-%     if (any(v(:) < 1)) || (any(v(:) > siz(i)))
+%     if (any(v(:) < 1)) || (any(v(:) > siz(i))) % codespell:ignore siz
 %         %Verify subscripts are within range
 %         error('MATLAB:sub2ind:IndexOutOfRange','Out of range subscript.');
 %     end

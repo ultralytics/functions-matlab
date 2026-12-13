@@ -140,7 +140,7 @@ end
 G.xe=xe;
 G.ne=ne;
 G.ve=1:ne;
-assignin('base','G',G)
+assignin('base','G',G) % codespell:ignore assignin
 
 set(findobj(gcf,'Type','uicontrol','-and','Tag','eventselector'),'value',1);
 %closeallexcept(findobj(0,'Name','LAPPD GUI'));

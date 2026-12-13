@@ -39,5 +39,5 @@ fcnrange([0 0 0], [3 4 0]) % quick smoke test, returns 5
 
 - Every function here is public API for the downstream repos, which call it by name: keep names, argument order, and outputs backward compatible.
 - `C/*.cpp` are MEX sources with committed macOS Intel binaries (`*.mexmaci64`) built by `C/fcnmexall.m`; a `.cpp` change needs its binary rebuilt, and other platforms must compile with `mex` themselves.
-- `thirdparty/` is vendored upstream code (export_fig, matlab2gsheets, etc.); leave it unedited.
+- `thirdparty/` is vendored upstream code (export_fig, matlab2gsheets, etc.); keep edits there to typo fixes. <!-- codespell:ignore thirdparty -->
 - `msvm` ships its own, different `fcn2vintercept`, `fcnNvintercept`, and `fcnrotateB2W`, and `nudar` its own `fcnPREM` (used by `agm2015`); MATLAB resolves by path order (`addpath` prepends, so the folder added last wins), so changing these here can silently change those repos.

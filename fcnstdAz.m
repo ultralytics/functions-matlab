@@ -1,7 +1,7 @@
 % Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 function stdAz = fcnstdAz(vCC,stdCC)
-%This function takes in an nx3 matrix whos columns are the x y z components
+%This function takes in an nx3 matrix whose columns are the x y z components
 %of each row's cartesian vectors. It uses a rational equation fit to determine the
 %correct azimuth angle standard deviation. This azimuth angle should
 %encompass 68.3% of the input vectors.
