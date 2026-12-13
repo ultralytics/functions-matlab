@@ -66,7 +66,7 @@ G.pedestalOutliers=false(size(pedestalOutliers));
 G.pruneChannels = pruneChannels;
 G.SRCCHi = MTCpixelID2SRCCH(1:1536);  G.uhj=load('MTCmapping.mat'); G.uhj=G.uhj.X;
 load MTCoffsets.mat; G.offsets=map; %pixel offsets (1-1536);
-assignin('base','G',G)
+assignin('base','G',G) % codespell:ignore assignin
 
 str=sprintf('%.0f|',G.ve);
 set(findobj(gcf,'Type','uicontrol','-and','Tag','eventselector'),'value',1,'String',str);
@@ -90,7 +90,7 @@ else
     G.promptFlag=true;
     varargin{1}.String='DELAYED';
 end
-assignin('base','G',G)
+assignin('base','G',G) % codespell:ignore assignin
 
 fcnplot1MTCevent
 end

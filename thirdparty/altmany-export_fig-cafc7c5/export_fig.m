@@ -68,7 +68,7 @@ function [imageData, alpha] = export_fig(varargin) %#ok<*STRCL1>
 % PDF), only painters generates vector graphics. 2) For bitmaps, only
 % opengl can render transparent patch objects correctly. 3) For bitmaps,
 % only painters will correctly scale line dash and dot lengths when
-% magnifying or anti-aliasing. 4) Fonts may be substitued with Courier when
+% magnifying or anti-aliasing. 4) Fonts may be substituted with Courier when
 % using painters.
 %
 % When exporting to vector format (PDF & EPS) and bitmap format using the

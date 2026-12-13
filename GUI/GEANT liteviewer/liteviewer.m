@@ -42,10 +42,10 @@ for i=1:numel(upid)
 end
 fprintf('\n')
 hmotion=[];  
-assignin('base','hmotion',hmotion);
+assignin('base','hmotion',hmotion); % codespell:ignore assignin
 
 %LOAD EVENT ---------------------------------------------------------------
-[~, hf] = fig(1,1,2);  assignin('base','haxes1',gca);
+[~, hf] = fig(1,1,2);  assignin('base','haxes1',gca); % codespell:ignore assignin
 str=sprintf('%.0f|',G.ve);
 h0 = uicontrol('Style', 'popup', 'String', str(1:end-1), 'Units', 'normalized', 'Position', [.03 .85 .10 .10], 'Callback', @fcnpopupevent, 'Value', 1);
 uicontrol('Style', 'text', 'String', 'Event Number:', 'Units', 'normalized', 'Position', get(h0,'Position').*[1 1 1 0] + [0 .10 0 .03],'Backgroundcolor','w');
@@ -95,9 +95,9 @@ t1 = x(:,16);
 eventnumber = x(:,1);
 steplength = x(:,21);
 
-assignin('base','x',x);
-assignin('base','particlename',particlename);
-assignin('base','processname',processname);
+assignin('base','x',x); % codespell:ignore assignin
+assignin('base','particlename',particlename); % codespell:ignore assignin
+assignin('base','processname',processname); % codespell:ignore assignin
 
 ha=gca;
 v2 = pid==0;
