@@ -1,8 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-This repository is the AGPL-3.0 licensed library of shared MATLAB utility functions used across Ultralytics scientific computing projects, covering geometry, signal processing, machine learning, geodesy, and visualization. It has no entry point of its own: consumers such as `agm2015`, `nudar`, `miniTimeCube`, `msvm`, `magellan`, and `kinect` clone it and add it to the MATLAB path with `addpath(genpath('path_to_cloned_repo/functions-matlab'))`, so treat every exported `fcn*.m` as public API and keep signatures backward compatible.
+Shared MATLAB utility library with no entry point of its own; `agm2015`, `nudar`, `miniTimeCube`, `msvm`, `magellan`, `kinect`, and `ntc` load it with `addpath(genpath(...))`.
 
 ## Core Principles (CRITICAL)
 
@@ -27,3 +25,19 @@ After opening a PR:
 3. Hand off or merge only on a clean final pass: one cold full-diff review returning LGTM with no findings, on a head that is still live at merge time.
 4. Never fight other commits: Ultralytics Actions pushes auto-format and header commits, and multiple users may work on the same PR. `git pull --rebase` before pushing; never reset or revert commits you did not author.
 5. After the PR merges, clean up: remove local worktrees and branches for it, then `git checkout main && git pull`.
+
+## Commands
+
+```matlab
+addpath(genpath('/path/to/functions-matlab'))
+fcnrange([0 0 0], [3 4 0]) % quick smoke test, returns 5
+```
+
+- There is no build or test suite and CI never runs MATLAB: `format.yml` runs Prettier (Markdown/YAML), codespell, and lychee link checks with `python: false`, and `cla.yml` checks CLA signatures. Verify MATLAB changes by running the affected entry point in MATLAB R2018a or newer.
+
+## Pitfalls
+
+- Every function here is public API for the downstream repos, which call it by name: keep names, argument order, and outputs backward compatible.
+- `C/*.cpp` are MEX sources with committed macOS Intel binaries (`*.mexmaci64`) built by `C/fcnmexall.m`; a `.cpp` change needs its binary rebuilt, and other platforms must compile with `mex` themselves.
+- `thirdparty/` is vendored upstream code (export_fig, matlab2gsheets, etc.); leave it unedited.
+- `msvm` ships its own, different `fcn2vintercept`, `fcnNvintercept`, and `fcnrotateB2W`, and `nudar` its own `fcnPREM` (used by `agm2015`); MATLAB resolves by path order (`addpath` prepends, so the folder added last wins), so changing these here can silently change those repos.

@@ -1,7 +1,7 @@
 // Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 //purpose:  Generates isotropic unit vectors
-//inputs:   rows, numbe of vectors to make
+//inputs:   rows, number of vectors to make
 //outputs:  A (nx3)
 //example:  A = isovecs(50);  makes 50 isotropic unit vectors
 //Methods found in http://mathworld.wolfram.com/SpherePointPicking.html

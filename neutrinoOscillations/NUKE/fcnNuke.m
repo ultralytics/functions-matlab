@@ -3,7 +3,7 @@
 %Lifting code from Stephen Dye's fortran:  (nuclear detonation)
 %B.Dobbs Feb 13,2010.
 function [ xE, return_spec ] = fcnNuke(n_Ebins, E_min, E_max, mass_kg, range, yield, t_min, t_max)
-%Using the inputs listed below, (assuming a detecter with %85 efficiency) 
+%Using the inputs listed below, (assuming a detector with %85 efficiency) 
 %will result in 2-3 detections in a 'few' seconds according to the 
 %Bernstein paper.  This result closely matches the nuke papers.  
 %(section 3.1, page 9)
